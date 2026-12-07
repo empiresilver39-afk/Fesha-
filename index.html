@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180b18">
+<title>إلى أجمل بطيخة 🍉❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#ff789e;
+  --gold:#eacb91;
+  --dark:#180b18;
+  --light:#fff0f4;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--dark);
+  color:white;
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+}
+button {font-family:inherit;cursor:pointer}
+#gate {
+  position:fixed;inset:0;z-index:1000;
+  background:
+  radial-gradient(circle at 50% 35%,#51243d,#180b18 70%);
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;
+  transition:opacity .8s,visibility .8s;
+}
+#gate.hidden {opacity:0;visibility:hidden;pointer-events:none}
+.gate-card {
+  width:100%;max-width:410px;text-align:center;
+  padding:40px 25px;border:1px solid #ffffff25;
+  border-radius:30px;
+  background:#ffffff0b;
+  backdrop-filter:blur(16px);
+  box-shadow:0 20px 80px #0008;
+}
+.heart-icon {font-size:55px;animation:heartbeat 1.5s infinite}
+.gate-card h1 {font-family:'Amiri';font-size:35px;color:#ffb4ca}
+.gate-card p {color:#eacbd5}
+#password {
+  width:100%;padding:16px;margin:15px 0;
+  background:#ffffff12;border:1px solid #ffffff35;
+  border-radius:15px;color:white;font-size:18px;
+  text-align:center;outline:none;
+}
+#enter {
+  width:100%;padding:14px;border:0;border-radius:15px;
+  color:#381426;background:linear-gradient(120deg,#ffabc2,#eacb91);
+  font-weight:900;font-size:17px;
+}
+#error {color:#ff829f;min-height:26px}
+#site {display:none}
+.hero {
+  min-height:100svh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:35px 20px;overflow:hidden;
+  background:
+  linear-gradient(#180b1875,#180b18c9),
+  url('https://raw.githubusercontent.com/empiresilver39-afk/Fesha-/refs/heads/main/390d8881-211d-4a44-b450-a57a7f04313b.jpeg') center/cover;
+}
+.hero:after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,var(--dark),transparent 45%,#180b1850);
+}
+.hero-content {position:relative;z-index:2;animation:rise 1.8s ease}
+.small-title {color:var(--gold);letter-spacing:3px;font-size:13px}
+.hero h1 {
+  font-family:'Amiri',serif;
+  font-size:clamp(45px,10vw,83px);
+  color:#ffbfd0;line-height:1.5;
+  text-shadow:0 5px 35px #ff4e8955;
+  margin:12px 0;
+}
+.hero p {font-size:17px;color:#fff0f4;line-height:2}
+.hero-heart {font-size:35px;animation:heartbeat 1.4s infinite}
+.scroll-btn {
+  display:inline-block;margin-top:30px;
+  padding:13px 27px;border:1px solid #ffb5ca;
+  border-radius:30px;color:white;text-decoration:none;
+  background:#ff789e25;
+}
+section {padding:85px 18px}
+.section-title {
+  font-family:'Amiri',serif;text-align:center;
+  font-size:38px;color:#ffb5ca;margin:0 0 12px;
+}
+.section-sub {text-align:center;color:#d8b9c4;margin:0 0 38px}
+.gallery {
+  max-width:1050px;margin:auto;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.photo {
+  position:relative;border-radius:19px;overflow:hidden;
+  background:#311827;aspect-ratio:3/4;
+  border:1px solid #ffffff20;
+  opacity:0;transform:translateY(35px);
+  transition:opacity .8s,transform .8s;
+}
+.photo.visible {opacity:1;transform:translateY(0)}
+.photo img {
+  width:100%;height:100%;object-fit:cover;
+  display:block;transition:transform .7s;
+}
+.photo:active img {transform:scale(1.04)}
+.photo:nth-child(3n+1) {transform:translateY(35px) rotate(-1deg)}
+.photo:nth-child(3n+2) {transform:translateY(35px) rotate(1deg)}
+.photo.visible:nth-child(3n+1),
+.photo.visible:nth-child(3n+2) {transform:translateY(0) rotate(0)}
+.photo:after {
+  content:"♥";position:absolute;bottom:12px;right:14px;
+  color:white;font-size:18px;text-shadow:0 2px 10px #000;
+}
+.message-section {
+  background:linear-gradient(180deg,#180b18,#291322,#180b18);
+}
+.letter {
+  max-width:780px;margin:auto;padding:30px 22px;
+  border:1px solid #eacb9140;border-radius:25px;
+  background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+  box-shadow:0 20px 70px #0005;
+  position:relative;
+}
+.letter:before {
+  content:"♥";position:absolute;top:-22px;left:50%;
+  transform:translateX(-50%);
+  font-size:34px;color:#ff9db9;
+}
+.letter p {
+  font-family:'Amiri',serif;
+  font-size:21px;line-height:2.15;
+  color:#ffe8ef;text-align:justify;
+}
+.letter .signature {
+  text-align:center;color:var(--gold);
+  font-size:27px;margin-top:30px;
+}
+.special {
+  text-align:center;
+  background:radial-gradient(ellipse,#452038,#180b18 75%);
+}
+.special .big-heart {font-size:70px;animation:heartbeat 1.5s infinite}
+.special h2 {font-family:'Amiri';font-size:37px;color:#ffb4ca}
+.special p {font-size:19px;line-height:2.2;color:#ffe5ed}
+.watermelon {font-size:50px;display:block;margin:20px}
+footer {text-align:center;padding:35px 15px;color:#cba9b8;font-size:13px}
+.music {
+  position:fixed;bottom:18px;left:17px;z-index:100;
+  display:flex;align-items:center;gap:10px;
+  padding:11px 17px;border:1px solid #ffffff30;
+  border-radius:35px;background:#351b2eea;
+  backdrop-filter:blur(10px);box-shadow:0 5px 25px #0005;
+}
+.music button {
+  width:37px;height:37px;border:0;border-radius:50%;
+  background:#ff9fba;color:#361326;font-size:18px;
+}
+.music span {font-size:12px;color:#ffe6ef}
+#particles {position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.particle {
+  position:absolute;bottom:-30px;
+  animation:floatUp linear forwards;
+  opacity:0;
+}
+#lightbox {
+  position:fixed;inset:0;z-index:500;
+  background:#09040bed;display:none;
+  align-items:center;justify-content:center;padding:15px;
+}
+#lightbox img {
+  max-width:100%;max-height:85vh;
+  object-fit:contain;border-radius:15px;
+}
+#lightbox button {
+  position:absolute;top:25px;left:25px;
+  background:#ffffff20;border:0;color:white;
+  font-size:30px;border-radius:50%;width:45px;height:45px;
+}
+@keyframes heartbeat {
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+@keyframes rise {
+  from{opacity:0;transform:translateY(35px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes floatUp {
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  15%{opacity:.8}
+  100%{transform:translateY(-110vh) rotate(300deg);opacity:0}
+}
+@media(min-width:700px) {
+  .gallery {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .photo:nth-child(4n+1) {aspect-ratio:4/5}
+  section {padding:100px 30px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="gate">
+  <div class="gate-card">
+    <div class="heart-icon">❤️</div>
+    <h1>رسالة مخصوص ليكي</h1>
+    <p>في مفاجأة صغيرة مستنياكي يا أجمل بنوتة في الدنيا</p>
+    <p>اكتبي الباسورد عشان تفتحي هديتك 🎁</p>
+    <input id="password" type="password" placeholder="كلمة السر">
+    <button id="enter">افتحي هديتك ❤️</button>
+    <div id="error"></div>
+    <p style="font-size:12px">صُنعت بكل الحب ❤️</p>
+  </div>
+</div>
+
+<div id="site">
+
+<div id="particles"></div>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="small-title">A SPECIAL DAY FOR MY SPECIAL GIRL</div>
+    <div class="hero-heart">❤️</div>
+    <h1>كل سنة وانتي<br>أجمل حاجة في حياتي</h1>
+    <p>إلى بنتي وحبيبتي وروح قلبي<br>إلى أحلى بطيخة في الدنيا كلها 🍉</p>
+    <a href="#gallery" class="scroll-btn">افتحي المفاجأة ↓</a>
+  </div>
+</header>
+
+<section id="gallery">
+  <h2 class="section-title">حكايتنا الحلوة ❤️</h2>
+  <p class="section-sub">كل صورة فيهم وراها حكاية وذكرى مش ممكن تتنسي</p>
+
+  <div class="gallery" id="galleryGrid"></div>
+</section>
+
+<section class="message-section" id="letter">
+  <h2 class="section-title">من قلبي ليكي ❤️</h2>
+  <p class="section-sub">كلام يمكن ميكفيش اللي جوايا بس لازم أقولهولك</p>
+
+  <div class="letter">
+    <p>
+      عايز أقولك إن دة بقي أهم يوم في حياتي اليوم اللي اتولدت في أحسن بنوتة في الدنيا البنت الي أخترت أكمل معاها طول حياتي كل حاجة معاكي يروحي بحبها كلامنا و هزارنا و سهرنا مع بعض دي بالدنيا كلها عايز كمان أقولك إني لو لفيت الدنيا كلها مش هلاقي زيك ولا هلاقي في جدعنتك ولا حلاوتك ولا طيبة قلبك ولا حنيتك يا ست البنات ربنا يخليكي ليا يا أحلي هدية بعتها ربنا ليا مش بتمني حاجة من ربنا دائماً غير إني أكمل حياتي معاكي عشان أنتي كل حياتي لسة فاكر بدايتنا كانت إزاي ولا كأنها أمبارح كل حاجة معاكي مش بتتنسي كل سنة و أنتي بنتي و حبيبتي و روح قلبي كل عيد ميلاد و أنتي في أحسن حال يارب و أشوفك دائماً مبسوطة عشان ضحكتك دي هي اللي بتنور حياتي
+    </p>
+
+    <p>
+      يارب السنة الجاية نبقي في بيتنا و يارب أعيش و أشوفك ناجحة دائماً و كل يوم حبي ليكي بيزيد أكتر من الأول عمري ما أنسي قبلك كنت أي و معاكي بقيت أي أنتي اللي خلتيني أشوف إن الدنيا لسة فيها حاجات حلوة تاني و كأن ربنا بعتك ليا عشان أشوف الحاجات الحلوة اللي في الدنيا دي كلها فيكي دائماً في ضهري في الوحشة قبل الحلوة عمري ما شوفتك مأثرة معايا في حاجة عمري ما هنسلك كل موقف حلو لأني فعلاً تستاهلي كل الخير يا بطختي🍉❤️ عايزك تعرفي إني بحبك اووي و معرفش أعيش من غيرك يا دنيتي يا أحلى بطيخة🍉 في الدنيا كلهاا كل سنة وأنتي معايا و منورة حياتي يا نور عيني ❤️❤️❤️❤️❤️🎂🌍✨
+    </p>
+
+    <div class="signature">
+      بحبك يا أجمل هدية من ربنا ❤️
+    </div>
+  </div>
+</section>
+
+<section class="special">
+  <div class="big-heart">❤️</div>
+  <h2>كل سنة وانتي حبيبتي</h2>
+  <p>
+    نفسي أفضل جنبك في كل أعياد ميلادك الجاية<br>
+    ونحتفل سوا في بيتنا ونحقق كل أحلامنا<br>
+    وتفضلي دايماً مبسوطة وضحكتك منورة الدنيا
+  </p>
+  <span class="watermelon">🍉</span>
+  <h2>يا أحلى بطيخة في العالم كله</h2>
+  <p style="color:#eacb91">Forever & Always ❤️</p>
+</section>
+
+<footer>
+  Made with all my love ❤️<br>
+  يوم ميلاد أجمل بنوتة في الدنيا 🎂
+</footer>
+
+<div class="music">
+  <button id="musicBtn" aria-label="تشغيل الموسيقى">▶</button>
+  <span id="musicLabel">حلم حياتي - وائل جسار 🎵</span>
+</div>
+
+<audio id="song" loop preload="auto">
+  <source src="https://raw.githubusercontent.com/empiresilver39-afk/Fesha-/refs/heads/main/Albumaty.Com_wail_gsar_hlm_hyati_-_mn_fylm_twam_hyaty.mp3" type="audio/mpeg">
+</audio>
+
+<div id="lightbox">
+  <button id="closeLightbox">×</button>
+  <img id="lightboxImg" src="" alt="صورة من ذكرياتنا">
+</div>
+
+</div>
+
+<script>
+const images = [
+  "390d8881-211d-4a44-b450-a57a7f04313b.jpeg",
+  "52177f24-28ba-4bd2-b22d-e490a1b07340.jpeg",
+  "54a05b0e-2b30-4e4b-9e01-54e597b8a691.jpeg",
+  "78a94de7-194d-43a3-9e80-ec522abd8aea.jpeg",
+  "7fca8a8b-547b-4739-aee5-c34877c80dec.jpeg",
+  "823d1dcd-04d0-46f8-9391-25c8e5b19a49.jpeg",
+  "915ca1b2-f56c-4af4-95d0-932b6014d81d.jpeg",
+  "fb52850a-2e23-4d18-aad8-01aedf604851.jpeg"
+];
+
+const base = "https://raw.githubusercontent.com/empiresilver39-afk/Fesha-/refs/heads/main/";
+
+const gate = document.getElementById("gate");
+const site = document.getElementById("site");
+const password = document.getElementById("password");
+const song = document.getElementById("song");
+const musicBtn = document.getElementById("musicBtn");
+const musicLabel = document.getElementById("musicLabel");
+
+function enterSite() {
+  if(password.value === "Ahmed") {
+    gate.classList.add("hidden");
+    site.style.display = "block";
+    document.body.style.overflowX = "hidden";
+    setTimeout(() => {
+      song.play().then(() => {
+        musicBtn.textContent = "Ⅱ";
+        musicLabel.textContent = "الأغنية شغالة ❤️";
+      }).catch(() => {
+        musicLabel.textContent = "اضغطي ▶ لتشغيل الأغنية";
+      });
+    }, 500);
+    startHearts();
+  } else {
+    document.getElementById("error").textContent = "الباسورد مش صحيح، جربي تاني ❤️";
+    password.value = "";
+  }
+}
+
+document.getElementById("enter").addEventListener("click", enterSite);
+password.addEventListener("keydown", e => {
+  if(e.key === "Enter") enterSite();
+});
+
+const grid = document.getElementById("galleryGrid");
+
+images.forEach((name,index) => {
+  const card = document.createElement("div");
+  card.className = "photo";
+  const img = document.createElement("img");
+  img.src = base + name;
+  img.alt = "ذكرياتنا الجميلة " + (index+1);
+  img.loading = index < 2 ? "eager" : "lazy";
+  img.addEventListener("click", () => {
+    document.getElementById("lightboxImg").src = img.src;
+    document.getElementById("lightbox").style.display = "flex";
+  });
+  card.appendChild(img);
+  grid.appendChild(card);
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:.12});
+
+document.querySelectorAll(".photo").forEach(card => observer.observe(card));
+
+document.getElementById("closeLightbox").onclick = () => {
+  document.getElementById("lightbox").style.display = "none";
+};
+document.getElementById("lightbox").onclick = e => {
+  if(e.target.id === "lightbox")
+    e.currentTarget.style.display = "none";
+};
+
+musicBtn.addEventListener("click", () => {
+  if(song.paused) {
+    song.play().then(() => {
+      musicBtn.textContent = "Ⅱ";
+      musicLabel.textContent = "الأغنية شغالة ❤️";
+    }).catch(() => {
+      musicLabel.textContent = "تعذر تشغيل الأغنية";
+    });
+  } else {
+    song.pause();
+    musicBtn.textContent = "▶";
+    musicLabel.textContent = "حلم حياتي - وائل جسار 🎵";
+  }
+});
+
+function startHearts() {
+  const container = document.getElementById("particles");
+  const symbols = ["❤️","💕","✨","💗","🍉"];
+  setInterval(() => {
+    const el = document.createElement("span");
+    el.className = "particle";
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = Math.random()*100 + "%";
+    el.style.fontSize = (12+Math.random()*17)+"px";
+    el.style.animationDuration = (7+Math.random()*6)+"s";
+    container.appendChild(el);
+    setTimeout(() => el.remove(),14000);
+  },700);
+}
+</script>
+
+</body>
+</html>
